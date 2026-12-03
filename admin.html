@@ -156,7 +156,7 @@
         .tab-btn.active { background-color: rgba(255, 215, 0, 0.15); color: var(--acento-amarillo); border: 2px solid var(--acento-amarillo); }
         .tab-btn.tab-master-only { border-color: rgba(255, 215, 0, 0.25); }
 
-        .vista { display: none; background-color: var(--bg-paneles); border-radius: 12px; padding: 30px; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5); max-width: 980px; margin: 0 auto; }
+        .vista { display: none; background-color: var(--bg-paneles); border-radius: 12px; padding: 30px; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5); max-width: 1060px; margin: 0 auto; }
         .vista.active { display: block; }
         .panel-titulo { font-size: 1.3rem; text-transform: uppercase; color: var(--acento-amarillo); margin-bottom: 25px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
         
@@ -212,6 +212,10 @@
 
         .avatar-mini { width: 35px; height: 35px; border-radius: 50%; object-fit: cover; border: 2px solid var(--acento-amarillo); margin-right: 10px; display: inline-block; vertical-align: middle; background-color: white;}
         .badge-bloque { display: inline-block; background-color: rgba(0, 191, 255, 0.18); color: #00BFFF; border: 1px solid #00BFFF; font-size: 0.75rem; font-weight: bold; padding: 2px 7px; border-radius: 10px; margin-left: 6px; vertical-align: middle; }
+        .badge-estatus-mini { display: inline-block; padding: 3px 8px; border-radius: 10px; font-size: 0.74rem; font-weight: bold; text-transform: uppercase; background-color: rgba(100, 255, 218, 0.15); color: #64FFDA; border: 1px solid rgba(100, 255, 218, 0.4); }
+        .badge-estatus-mini.importante { background-color: rgba(255, 215, 0, 0.18); color: var(--acento-amarillo); border-color: var(--acento-amarillo); }
+        .badge-estatus-mini.retrasado { background-color: rgba(255, 51, 102, 0.2); color: #FF6B8B; border-color: #FF3366; }
+        .badge-estatus-mini.cancelado { background-color: rgba(136, 146, 176, 0.2); color: #cbd5e1; border-color: #64748b; }
 
         /* BADGES DE MOVIMIENTOS Y USUARIOS */
         .badge-mov { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 0.78rem; font-weight: bold; text-transform: uppercase; }
@@ -228,6 +232,43 @@
         .bloque-check-label { display: flex; align-items: center; gap: 10px; color: #FFFFFF; font-weight: bold; cursor: pointer; margin-bottom: 0; }
         .bloque-check-label input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; accent-color: var(--acento-amarillo); }
         .bloque-check-ayuda { font-size: 0.85rem; color: var(--texto-secundario); margin-top: 6px; margin-left: 28px; }
+
+        /* NOTIFICACIÓN FLOTANTE (TOAST) DE CONFIRMACIÓN EN ADMIN */
+        .toast-admin {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            max-width: 440px;
+            background-color: #0A192F;
+            color: #FFFFFF;
+            border: 2px solid var(--acento-amarillo);
+            border-left: 6px solid #64FFDA;
+            border-radius: 10px;
+            padding: 14px 18px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85);
+            z-index: 4000;
+            opacity: 0;
+            transform: translateY(15px);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .toast-admin.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .toast-admin-titulo {
+            color: var(--acento-amarillo);
+            font-weight: bold;
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+        .toast-admin-detalle {
+            color: #64FFDA;
+            font-size: 0.88rem;
+            line-height: 1.4;
+        }
 
         /* MODALES */
         .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 2000; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
@@ -434,13 +475,25 @@
         <!-- VISTA 6: GESTIÓN GENERAL -->
         <div class="vista" id="vista-gestion">
             <div class="buscador-contenedor">
-                <input type="text" id="buscador-general" placeholder="🔍 Buscar rápidamente por fecha, cliente, acción..." onkeyup="filtrarGestion()">
+                <input type="text" id="buscador-general" placeholder="🔍 Buscar rápidamente por fecha, cliente, acción o facilitador..." onkeyup="filtrarGestion()">
             </div>
-            <h2 class="panel-titulo">Acciones de Formación Programadas</h2>
+            <h2 class="panel-titulo">
+                <span>Acciones de Formación Programadas</span>
+                <button type="button" class="btn-accion btn-editar" onclick="cargarDatosGestion()">🔄 Actualizar Lista</button>
+            </h2>
             <div class="tabla-scroll">
                 <table class="tabla-gestion" style="margin-bottom:0;">
-                    <thead><tr><th>Fecha</th><th>Cliente</th><th>Acción y Participantes</th><th>Acción</th></tr></thead>
-                    <tbody id="tbody-clientes"><tr><td colspan="4">Cargando...</td></tr></tbody>
+                    <thead>
+                        <tr>
+                            <th>Fecha / Hora</th>
+                            <th>Cliente</th>
+                            <th>Acción y Participantes</th>
+                            <th>Facilitador</th>
+                            <th>Estatus</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-clientes"><tr><td colspan="6">Cargando...</td></tr></tbody>
                 </table>
             </div>
             <h2 class="panel-titulo">Funciones Delegadas</h2>
@@ -534,6 +587,12 @@
                 </table>
             </div>
         </div>
+    </div>
+
+    <!-- NOTIFICACIÓN VISUAL FLOTANTE EN PANEL ADMIN -->
+    <div id="toast-admin" class="toast-admin" role="status" aria-live="polite">
+        <div class="toast-admin-titulo" id="toast-admin-titulo">Actualización registrada</div>
+        <div class="toast-admin-detalle" id="toast-admin-detalle"></div>
     </div>
 
     <!-- ==================== MODAL: EDITAR FORMACIÓN ==================== -->
@@ -710,6 +769,7 @@
         let clientesRegistrados = [];
         let movimientosRegistrados = [];
         let usuariosRegistrados = [];
+        let toastTimer = null;
 
         function getUsuarioFirma() {
             if (!usuarioActual) return 'Admin';
@@ -719,15 +779,90 @@
         function getHeadersConSesion() {
             return {
                 'Content-Type': 'application/json',
+                'Pragma': 'no-cache',
+                'Cache-Control': 'no-cache',
                 'x-user-nombre': getUsuarioFirma(),
                 'x-user-rol': usuarioActual ? usuarioActual.rol : 'admin'
             };
+        }
+
+        function getFetchNoCacheOpts() {
+            return {
+                cache: 'no-store',
+                headers: {
+                    'Pragma': 'no-cache',
+                    'Cache-Control': 'no-cache'
+                }
+            };
+        }
+
+        function mostrarToastAdmin(titulo, detalle = '') {
+            const box = document.getElementById('toast-admin');
+            const elTitulo = document.getElementById('toast-admin-titulo');
+            const elDetalle = document.getElementById('toast-admin-detalle');
+            if (!box) return;
+
+            elTitulo.textContent = titulo;
+            elDetalle.textContent = detalle;
+            box.classList.add('show');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.remove('show');
+            }, 5000);
         }
 
         function parseFechaLocal(fechaStr) {
             if (!fechaStr) return new Date();
             let limpia = String(fechaStr).endsWith('Z') ? String(fechaStr).slice(0, -1) : String(fechaStr);
             return new Date(limpia);
+        }
+
+        function extraerPartesFechaHora(fechaVal) {
+            if (!fechaVal) return { fechaStr: '', horaStr: '08:00' };
+            let str = fechaVal instanceof Date ? fechaVal.toISOString() : String(fechaVal);
+            str = str.endsWith('Z') ? str.slice(0, -1) : str;
+            const sep = str.includes('T') ? 'T' : (str.includes(' ') ? ' ' : null);
+            if (!sep) return { fechaStr: str.slice(0, 10), horaStr: '08:00' };
+            const [f, h] = str.split(sep);
+            return {
+                fechaStr: (f || '').slice(0, 10),
+                horaStr: (h || '08:00').slice(0, 5)
+            };
+        }
+
+        function seleccionarOpcionSegura(selectEl, { idBuscado = null, textoBuscado = '' }) {
+            const idStr = idBuscado !== null && idBuscado !== undefined && idBuscado !== '' ? String(idBuscado).trim() : '';
+            const textoNorm = String(textoBuscado || '').trim().toLowerCase();
+
+            let valorElegido = null;
+
+            for (let i = 0; i < selectEl.options.length; i++) {
+                const opt = selectEl.options[i];
+                if (opt.disabled) continue;
+                const optVal = String(opt.value || '').trim();
+                const optTxt = String(opt.text || '').trim().toLowerCase();
+
+                if (idStr && optVal === idStr) {
+                    valorElegido = opt.value;
+                    break;
+                }
+                if (textoNorm && optTxt === textoNorm) {
+                    valorElegido = opt.value;
+                    break;
+                }
+            }
+
+            if (valorElegido === null && textoNorm) {
+                const valFallback = idStr || String(textoBuscado).trim();
+                const optExtra = new Option(String(textoBuscado).trim(), valFallback, true, true);
+                selectEl.add(optExtra);
+                valorElegido = valFallback;
+            }
+
+            if (valorElegido !== null) {
+                $(selectEl).val(valorElegido).trigger('change');
+            }
         }
 
         // ==================== GESTIÓN DE SESIÓN Y LOGIN ====================
@@ -885,7 +1020,7 @@
         // ==================== DIRECTORIO FORMACIONES ====================
         async function cargarFormaciones() {
             try {
-                const res = await fetch('/api/formaciones?t=' + new Date().getTime(), { cache: 'no-store' });
+                const res = await fetch('/api/formaciones?t=' + Date.now(), getFetchNoCacheOpts());
                 if(res.ok) {
                     const formaciones = await res.json();
                     const sel = document.getElementById('accion-formacion-cliente');
@@ -934,7 +1069,7 @@
         // ==================== DIRECTORIO EMPRESAS ====================
         async function cargarDirectorio() {
             try {
-                const res = await fetch('/api/directorio?t=' + new Date().getTime(), { cache: 'no-store' });
+                const res = await fetch('/api/directorio?t=' + Date.now(), getFetchNoCacheOpts());
                 if(res.ok) {
                     const empresas = await res.json();
                     const sel = document.getElementById('cliente-directorio');
@@ -993,7 +1128,7 @@
         let personalCompleto = []; let enPapelera = new Set(); 
         async function cargarPersonal() {
             try {
-                const res = await fetch('/api/personal?t=' + new Date().getTime(), { cache: 'no-store' });
+                const res = await fetch('/api/personal?t=' + Date.now(), getFetchNoCacheOpts());
                 if(res.ok) { personalCompleto = await res.json(); renderizarTablasPersonal(); actualizarSelectoresPersonal(); }
             } catch (error) {}
         }
@@ -1076,7 +1211,8 @@
 
         async function cargarProgramasDropdown() {
             try {
-                const res = await fetch('/api/clientes?t='+new Date().getTime(), { cache: 'no-store' }); 
+                const res = await fetch('/api/clientes?t=' + Date.now(), getFetchNoCacheOpts()); 
+                if (!res.ok) return;
                 clientesRegistrados = await res.json();
                 const sel = document.getElementById('programa-vinculado');
                 sel.innerHTML = '<option value="" disabled selected>Busca y vincula a una formación...</option>';
@@ -1099,7 +1235,7 @@
 
             let selectFac = document.getElementById('facilitador-cliente');
             let facId = selectFac.value;
-            let facNombre = selectFac.options[selectFac.selectedIndex].text;
+            let facNombre = selectFac.options[selectFac.selectedIndex]?.text || '';
 
             try {
                 const res = await fetch('/api/clientes', { 
@@ -1125,22 +1261,20 @@
                     const data = await res.json();
                     if (data.confirmacion_requerida) {
                         if (confirm(data.error)) {
-                            guardarFormacionPrincipal(true);
-                            return; 
+                            return await guardarFormacionPrincipal(true);
                         } else {
                             alert("Guardado cancelado exitosamente.");
                         }
                     }
                 } else if (res.ok) { 
-                    alert("Guardado exitosamente."); 
+                    mostrarToastAdmin('Formación Programada', `${document.getElementById('cliente-directorio').value} • Facilitador: ${facNombre}`);
                     document.getElementById('form-cliente').reset(); 
                     inicializarFechas(); 
                     $('#cliente-directorio').val('').trigger('change');
                     $('#accion-formacion-cliente').val('').trigger('change');
                     $('#facilitador-cliente').val('').trigger('change');
                     
-                    cargarProgramasDropdown(); 
-                    cargarDatosGestion(); 
+                    await Promise.all([cargarProgramasDropdown(), cargarDatosGestion(), cargarMovimientos()]);
                 } else { 
                     const data = await res.json(); 
                     alert(data.error || "Error al guardar."); 
@@ -1177,60 +1311,89 @@
                     })
                 });
                 if (res.ok) { 
-                    alert("Función delegada exitosamente."); this.reset(); inicializarFechas(); cargarDatosGestion(); 
+                    mostrarToastAdmin('Función Delegada', `Responsable: ${document.getElementById('responsable-tarea').value}`);
+                    this.reset(); inicializarFechas();
                     $('#responsable-tarea').val('').trigger('change');
                     $('#programa-vinculado').val('').trigger('change');
+                    await Promise.all([cargarDatosGestion(), cargarMovimientos()]);
                 } else alert("Error al delegar función.");
             } catch (error) {} finally { btn.textContent = "Delegar Función"; btn.disabled = false; }
         });
 
         // ==================== GESTIÓN GENERAL (EDICIÓN Y BORRADO) ====================
+        function renderizarTablaClientesGestion() {
+            const tbC = document.getElementById('tbody-clientes');
+            if (!tbC) return;
+
+            const listaOrdenada = [...clientesRegistrados].sort((a, b) => parseFechaLocal(b.fecha_atencion) - parseFechaLocal(a.fecha_atencion));
+
+            const conteoGrupos = {};
+            listaOrdenada.forEach(c => {
+                if (c.grupo_id) conteoGrupos[c.grupo_id] = (conteoGrupos[c.grupo_id] || 0) + 1;
+            });
+
+            tbC.innerHTML = '';
+            if (listaOrdenada.length === 0) {
+                tbC.innerHTML = '<tr><td colspan="6">Sin programas</td></tr>';
+                return;
+            }
+
+            listaOrdenada.forEach(c => {
+                const d = parseFechaLocal(c.fecha_atencion);
+                const horaFmt = d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+                const cantGrupo = c.grupo_id ? (conteoGrupos[c.grupo_id] || 1) : 1;
+                const badgeGrupo = cantGrupo > 1 ? `<span class="badge-bloque">Bloque ${cantGrupo}d</span>` : '';
+                const avatarFac = c.facilitador_foto ? `<img src="${c.facilitador_foto}" class="avatar-mini">` : '';
+                const estatusClean = String(c.estatus || 'programado').toLowerCase();
+
+                tbC.innerHTML += `<tr>
+                    <td style="white-space: nowrap;">
+                        <strong>${d.toLocaleDateString()}</strong><br>
+                        <span style="font-size:0.8rem; color:var(--texto-secundario);">${horaFmt}</span>
+                    </td>
+                    <td style="font-weight: 600;">${c.nombre_cliente}</td>
+                    <td>${c.accion_formacion} <span style="color:var(--acento-amarillo);">(👤 ${c.participantes})</span>${badgeGrupo}</td>
+                    <td style="color: #64FFDA; font-weight: 600;">${avatarFac}${c.facilitador || 'Sin asignar'}</td>
+                    <td><span class="badge-estatus-mini ${estatusClean}">${estatusClean.toUpperCase()}</span></td>
+                    <td style="min-width: 155px;">
+                        <button type="button" class="btn-accion btn-editar" onclick="abrirModalEditarCliente(${c.id})">Editar</button>
+                        <button type="button" class="btn-accion btn-borrar" onclick="confirmarBorradoCliente(${c.id})">Borrar</button>
+                    </td>
+                </tr>`;
+            });
+        }
+
         async function cargarDatosGestion() {
             try {
-                const ts = new Date().getTime(); const conf = { cache: 'no-store' };
-                const resC = await fetch('/api/clientes?t='+ts, conf); const tbC = document.getElementById('tbody-clientes');
-                if(resC.ok) {
-                    clientesRegistrados = await resC.json(); 
-                    clientesRegistrados.sort((a, b) => parseFechaLocal(b.fecha_atencion) - parseFechaLocal(a.fecha_atencion));
+                const ts = Date.now();
+                const opts = getFetchNoCacheOpts();
+                const [resC, resT] = await Promise.all([
+                    fetch('/api/clientes?t=' + ts, opts),
+                    fetch('/api/tareas?t=' + ts, opts)
+                ]);
 
-                    const conteoGrupos = {};
-                    clientesRegistrados.forEach(c => {
-                        if (c.grupo_id) conteoGrupos[c.grupo_id] = (conteoGrupos[c.grupo_id] || 0) + 1;
-                    });
-                    
-                    tbC.innerHTML = '';
-                    if(clientesRegistrados.length===0) tbC.innerHTML='<tr><td colspan="4">Sin programas</td></tr>';
-                    clientesRegistrados.forEach(c => { 
-                        let d = parseFechaLocal(c.fecha_atencion);
-                        let cantGrupo = c.grupo_id ? (conteoGrupos[c.grupo_id] || 1) : 1;
-                        let badgeGrupo = cantGrupo > 1 ? `<span class="badge-bloque">Bloque ${cantGrupo}d</span>` : '';
-
-                        tbC.innerHTML += `<tr>
-                            <td>${d.toLocaleDateString()}</td>
-                            <td>${c.nombre_cliente}</td>
-                            <td>${c.accion_formacion} <span style="color:var(--acento-amarillo);">(👤 ${c.participantes})</span>${badgeGrupo}</td>
-                            <td style="min-width: 160px;">
-                                <button class="btn-accion btn-editar" onclick="abrirModalEditarCliente(${c.id})">Editar</button>
-                                <button class="btn-accion btn-borrar" onclick="confirmarBorradoCliente(${c.id})">Borrar</button>
-                            </td>
-                        </tr>`; 
-                    });
+                if (resC.ok) {
+                    clientesRegistrados = await resC.json();
+                    renderizarTablaClientesGestion();
                 }
-                const resT = await fetch('/api/tareas?t='+ts, conf); const tbT = document.getElementById('tbody-tareas');
-                if(resT.ok) {
-                    let tareas = await resT.json(); 
+
+                const tbT = document.getElementById('tbody-tareas');
+                if (resT.ok) {
+                    let tareas = await resT.json();
                     tareas.sort((a, b) => parseFechaLocal(b.fecha_limite) - parseFechaLocal(a.fecha_limite));
                     
                     tbT.innerHTML = '';
-                    if(tareas.length===0) tbT.innerHTML='<tr><td colspan="4">Sin tareas</td></tr>';
-                    tareas.forEach(t => tbT.innerHTML += `<tr><td>${t.responsable}</td><td>${t.descripcion.substring(0,25)}...</td><td>${t.urgencia.toUpperCase()}</td><td><button class="btn-accion btn-borrar" onclick="borrarRegistro('tareas', ${t.id})">Borrar</button></td></tr>`);
+                    if (tareas.length === 0) tbT.innerHTML = '<tr><td colspan="4">Sin tareas</td></tr>';
+                    tareas.forEach(t => {
+                        tbT.innerHTML += `<tr><td>${t.responsable}</td><td>${t.descripcion.substring(0, 35)}...</td><td>${t.urgencia.toUpperCase()}</td><td><button type="button" class="btn-accion btn-borrar" onclick="borrarRegistro('tareas', ${t.id})">Borrar</button></td></tr>`;
+                    });
                 }
-                document.getElementById('buscador-general').value = ''; filtrarGestion();
+                filtrarGestion();
             } catch (error) {}
         }
 
         function confirmarBorradoCliente(id) {
-            const c = clientesRegistrados.find(x => x.id === id);
+            const c = clientesRegistrados.find(x => Number(x.id) === Number(id));
             if (!c) return;
 
             const hermanos = c.grupo_id ? clientesRegistrados.filter(x => x.grupo_id === c.grupo_id) : [];
@@ -1287,8 +1450,8 @@
                 });
                 if (res.ok) {
                     cerrarModalBorrar();
-                    cargarDatosGestion();
-                    cargarProgramasDropdown();
+                    mostrarToastAdmin('Formación Eliminada', borrarGrupo ? 'Se eliminó todo el bloque de días.' : 'Se eliminó el día seleccionado.');
+                    await Promise.all([cargarDatosGestion(), cargarProgramasDropdown(), cargarMovimientos()]);
                 } else {
                     alert("No se pudo eliminar el registro.");
                 }
@@ -1304,7 +1467,8 @@
                     headers: getHeadersConSesion(),
                     body: JSON.stringify({ id: id, usuario_solicitante: getUsuarioFirma() })
                 });
-                cargarDatosGestion(); if(tipo==='clientes') cargarProgramasDropdown();
+                await Promise.all([cargarDatosGestion(), cargarMovimientos()]);
+                if(tipo === 'clientes') cargarProgramasDropdown();
             }
         }
 
@@ -1315,7 +1479,7 @@
 
             inputFecha.disabled = marcado;
             if (marcado) {
-                textoAyuda.textContent = "Cada día conservará su fecha original; la nueva hora y demás campos se aplicarán a todo el bloque.";
+                textoAyuda.textContent = "Cada día conservará su fecha original; la nueva hora, facilitador y demás campos se aplicarán a todo el bloque.";
                 textoAyuda.style.color = "var(--acento-amarillo)";
             } else {
                 textoAyuda.textContent = "Si la dejas desmarcada, solo editarás este día puntual.";
@@ -1323,25 +1487,29 @@
             }
         }
 
-        function abrirModalEditarCliente(id) {
-            const c = clientesRegistrados.find(x => x.id === id);
-            if(!c) return;
+        async function abrirModalEditarCliente(id) {
+            const c = clientesRegistrados.find(x => Number(x.id) === Number(id));
+            if (!c) return;
+
+            // Garantizar que los catálogos base estén cargados antes de clonar opciones al modal
+            if (document.getElementById('cliente-directorio').options.length <= 1) await cargarDirectorio();
+            if (document.getElementById('accion-formacion-cliente').options.length <= 1) await cargarFormaciones();
+            if (document.getElementById('facilitador-cliente').options.length <= 1) await cargarPersonal();
 
             document.getElementById('edit-cliente').innerHTML = document.getElementById('cliente-directorio').innerHTML;
             document.getElementById('edit-accion').innerHTML = document.getElementById('accion-formacion-cliente').innerHTML;
             document.getElementById('edit-facilitador').innerHTML = document.getElementById('facilitador-cliente').innerHTML;
 
-            let fechaCompleta = c.fecha_atencion.endsWith('Z') ? c.fecha_atencion.slice(0, -1) : c.fecha_atencion;
-            let [fechaStr, horaStr] = fechaCompleta.split('T');
+            const { fechaStr, horaStr } = extraerPartesFechaHora(c.fecha_atencion);
 
             document.getElementById('edit-id').value = c.id;
             document.getElementById('edit-fecha').value = fechaStr;
-            document.getElementById('edit-hora').value = horaStr.substring(0, 5); 
-            document.getElementById('edit-lugar').value = c.lugar_atencion;
-            document.getElementById('edit-ciudad').value = c.ciudad;
-            document.getElementById('edit-participantes').value = c.participantes;
+            document.getElementById('edit-hora').value = horaStr;
+            document.getElementById('edit-lugar').value = c.lugar_atencion || '';
+            document.getElementById('edit-ciudad').value = c.ciudad || '';
+            document.getElementById('edit-participantes').value = c.participantes || 1;
             document.getElementById('edit-duracion').value = c.duracion_curso || '';
-            document.getElementById('edit-estatus').value = c.estatus;
+            document.getElementById('edit-estatus').value = String(c.estatus || 'programado').toLowerCase();
 
             const hermanos = c.grupo_id ? clientesRegistrados.filter(x => x.grupo_id === c.grupo_id) : [];
             const boxGrupo = document.getElementById('contenedor-editar-grupo');
@@ -1358,16 +1526,16 @@
                 boxGrupo.style.display = 'none';
             }
 
-            $('#edit-cliente').val(c.nombre_cliente).trigger('change');
-            $('#edit-accion').val(c.accion_formacion).trigger('change');
-            
-            let facSelect = document.getElementById('edit-facilitador');
-            for(let i=0; i<facSelect.options.length; i++) {
-                if(facSelect.options[i].text === c.facilitador) {
-                    facSelect.selectedIndex = i; break;
-                }
-            }
-            $('#edit-facilitador').trigger('change');
+            seleccionarOpcionSegura(document.getElementById('edit-cliente'), {
+                textoBuscado: c.nombre_cliente
+            });
+            seleccionarOpcionSegura(document.getElementById('edit-accion'), {
+                textoBuscado: c.accion_formacion
+            });
+            seleccionarOpcionSegura(document.getElementById('edit-facilitador'), {
+                idBuscado: c.facilitador_id,
+                textoBuscado: c.facilitador
+            });
 
             document.getElementById('modal-editar-cliente').classList.add('active');
         }
@@ -1380,28 +1548,36 @@
             const btn = document.getElementById('btn-actualizar-modal');
             btn.textContent = "Actualizando..."; btn.disabled = true;
 
-            let fechaFormateada = document.getElementById('edit-fecha').value + "T" + document.getElementById('edit-hora').value + ":00";
-            let selectFac = document.getElementById('edit-facilitador');
-            let facId = selectFac.value;
-            let facNombre = selectFac.options[selectFac.selectedIndex].text;
-            let aplicarGrupo = document.getElementById('edit-aplicar-grupo').checked;
-            let grupoId = document.getElementById('edit-grupo-id').value || null;
+            const idEditado = Number(document.getElementById('edit-id').value);
+            const registroPrevio = clientesRegistrados.find(x => Number(x.id) === idEditado) || {};
+            const fechaFormateada = document.getElementById('edit-fecha').value + "T" + document.getElementById('edit-hora').value + ":00";
+
+            const selectFac = document.getElementById('edit-facilitador');
+            const opcionFac = selectFac.options[selectFac.selectedIndex];
+            const facIdRaw = opcionFac ? opcionFac.value : '';
+            const facId = /^\d+$/.test(String(facIdRaw).trim()) ? Number(facIdRaw) : null;
+            const facNombre = opcionFac ? String(opcionFac.text || '').trim() : '';
+
+            const aplicarGrupo = document.getElementById('edit-aplicar-grupo').checked;
+            const grupoId = document.getElementById('edit-grupo-id').value || null;
+            const clienteNombre = document.getElementById('edit-cliente').value;
+            const accionNombre = document.getElementById('edit-accion').value;
 
             try {
                 const res = await fetch('/api/clientes', { 
                     method: 'PUT', 
                     headers: getHeadersConSesion(), 
                     body: JSON.stringify({
-                        id: document.getElementById('edit-id').value,
+                        id: idEditado,
                         grupo_id: grupoId,
                         aplicar_grupo: aplicarGrupo,
                         fecha_atencion: fechaFormateada,
-                        nombre_cliente: document.getElementById('edit-cliente').value, 
+                        nombre_cliente: clienteNombre, 
                         lugar_atencion: document.getElementById('edit-lugar').value, 
                         ciudad: document.getElementById('edit-ciudad').value,
                         participantes: document.getElementById('edit-participantes').value,
                         duracion_curso: document.getElementById('edit-duracion').value,
-                        accion_formacion: document.getElementById('edit-accion').value, 
+                        accion_formacion: accionNombre, 
                         facilitador: facNombre, 
                         facilitador_id: facId,
                         estatus: document.getElementById('edit-estatus').value,
@@ -1414,17 +1590,44 @@
                     const data = await res.json();
                     if (data.confirmacion_requerida) {
                         if (confirm(data.error)) {
-                            editarFormacionPrincipal(true);
-                            return; 
+                            return await editarFormacionPrincipal(true);
                         } else {
                             alert("Modificación cancelada exitosamente.");
                         }
                     }
                 } else if (res.ok) { 
-                    alert(aplicarGrupo ? "Bloque de formaciones actualizado correctamente." : "Formación actualizada correctamente."); 
+                    const respuestaJson = await res.json();
+                    const filasActualizadas = Array.isArray(respuestaJson) ? respuestaJson : [respuestaJson];
+
+                    // Actualizar en memoria inmediatamente para reflejo instantáneo en Gestión General
+                    filasActualizadas.forEach(act => {
+                        const idx = clientesRegistrados.findIndex(item => Number(item.id) === Number(act.id));
+                        if (idx !== -1) {
+                            clientesRegistrados[idx] = { ...clientesRegistrados[idx], ...act };
+                        }
+                    });
+                    renderizarTablaClientesGestion();
+                    filtrarGestion();
+
                     cerrarModalEditar();
-                    cargarDatosGestion(); 
-                    cargarProgramasDropdown();
+
+                    const facAnterior = String(registroPrevio.facilitador || '').trim();
+                    const cambioFac = facAnterior && facAnterior.toLowerCase() !== facNombre.toLowerCase();
+                    const mensajeDetalle = cambioFac
+                        ? `Facilitador: ${facAnterior} → ${facNombre} (${clienteNombre})`
+                        : `${clienteNombre} • ${accionNombre} (${facNombre})`;
+
+                    mostrarToastAdmin(
+                        aplicarGrupo ? 'Bloque Actualizado y Notificado' : 'Formación Actualizada y Notificada',
+                        mensajeDetalle
+                    );
+
+                    // Recargar desde el servidor sin caché y refrescar auditoría/notificaciones
+                    await Promise.all([
+                        cargarDatosGestion(),
+                        cargarProgramasDropdown(),
+                        cargarMovimientos()
+                    ]);
                 } else { 
                     const data = await res.json(); 
                     alert(data.error || "Error al actualizar."); 
@@ -1445,17 +1648,17 @@
         // ==================== SECCIÓN: MOVIMIENTOS (AUDITORÍA) ====================
         async function cargarMovimientos() {
             const tb = document.getElementById('tbody-movimientos');
-            tb.innerHTML = '<tr><td colspan="6">Cargando movimientos...</td></tr>';
+            if (tb) tb.innerHTML = '<tr><td colspan="6">Cargando movimientos...</td></tr>';
             try {
-                const res = await fetch('/api/movimientos?t=' + new Date().getTime(), { cache: 'no-store' });
+                const res = await fetch('/api/movimientos?t=' + Date.now(), getFetchNoCacheOpts());
                 if (res.ok) {
                     movimientosRegistrados = await res.json();
                     renderizarTablaMovimientos();
-                } else {
+                } else if (tb) {
                     tb.innerHTML = '<tr><td colspan="6">No se pudo cargar el historial.</td></tr>';
                 }
             } catch (error) {
-                tb.innerHTML = '<tr><td colspan="6">Error de conexión al consultar movimientos.</td></tr>';
+                if (tb) tb.innerHTML = '<tr><td colspan="6">Error de conexión al consultar movimientos.</td></tr>';
             }
         }
 
@@ -1501,8 +1704,8 @@
 
                 const botonesMaster = esMaster ? `
                     <td style="min-width: 145px;">
-                        <button class="btn-accion btn-editar" onclick="abrirModalEditarMovimiento(${m.id})">Editar</button>
-                        <button class="btn-accion btn-borrar" onclick="eliminarMovimiento(${m.id})">Borrar</button>
+                        <button type="button" class="btn-accion btn-editar" onclick="abrirModalEditarMovimiento(${m.id})">Editar</button>
+                        <button type="button" class="btn-accion btn-borrar" onclick="eliminarMovimiento(${m.id})">Borrar</button>
                     </td>
                 ` : '';
 
@@ -1527,7 +1730,7 @@
 
         function abrirModalEditarMovimiento(id) {
             if (!usuarioActual || usuarioActual.rol !== 'master') return;
-            const m = movimientosRegistrados.find(x => x.id === id);
+            const m = movimientosRegistrados.find(x => Number(x.id) === Number(id));
             if (!m) return;
 
             document.getElementById('edit-mov-id').value = m.id;
@@ -1610,9 +1813,9 @@
             tb.innerHTML = '<tr><td colspan="6">Cargando usuarios...</td></tr>';
 
             try {
-                const res = await fetch(`/api/usuarios?rol=${usuarioActual.rol}&t=${new Date().getTime()}`, {
+                const res = await fetch(`/api/usuarios?rol=${usuarioActual.rol}&t=${Date.now()}`, {
                     cache: 'no-store',
-                    headers: { 'x-user-rol': usuarioActual.rol }
+                    headers: { 'x-user-rol': usuarioActual.rol, 'Cache-Control': 'no-cache' }
                 });
                 if (res.ok) {
                     usuariosRegistrados = await res.json();
@@ -1629,7 +1832,7 @@
 
                         const btnEliminar = esCuentaMaster
                             ? ''
-                            : `<button class="btn-accion btn-borrar" onclick="eliminarUsuarioAdmin(${u.id}, '${u.nombre}')">Eliminar</button>`;
+                            : `<button type="button" class="btn-accion btn-borrar" onclick="eliminarUsuarioAdmin(${u.id}, '${u.nombre}')">Eliminar</button>`;
 
                         tb.innerHTML += `
                             <tr>
@@ -1639,7 +1842,7 @@
                                 <td>${badgeRol}</td>
                                 <td>${estadoHtml}</td>
                                 <td style="min-width: 155px;">
-                                    <button class="btn-accion btn-editar" onclick="abrirModalEditarUsuario(${u.id})">Editar</button>
+                                    <button type="button" class="btn-accion btn-editar" onclick="abrirModalEditarUsuario(${u.id})">Editar</button>
                                     ${btnEliminar}
                                 </td>
                             </tr>
@@ -1692,7 +1895,7 @@
 
         function abrirModalEditarUsuario(id) {
             if (!usuarioActual || usuarioActual.rol !== 'master') return;
-            const u = usuariosRegistrados.find(x => x.id === id);
+            const u = usuariosRegistrados.find(x => Number(x.id) === Number(id));
             if (!u) return;
 
             document.getElementById('edit-user-id').value = u.id;
@@ -1747,7 +1950,6 @@
                 const data = await res.json();
 
                 if (res.ok) {
-                    // Si el usuario Maestro editó su propia cuenta, actualizar su sesión activa
                     if (usuarioActual.id === idEditado) {
                         usuarioActual.nombre = data.nombre;
                         usuarioActual.usuario = data.usuario;
