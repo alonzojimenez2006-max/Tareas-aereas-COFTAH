@@ -99,6 +99,9 @@
             align-items: center;
             justify-content: center;
             position: relative;
+            font-size: 0.9rem;
+            line-height: 1;
+            padding: 0;
         }
         .btn-marcador:hover { transform: scale(1.16); }
         .btn-marcador:active { transform: scale(0.95); }
@@ -107,8 +110,10 @@
         .marcador-naranja { background-color: #FF8C00; box-shadow: 0 0 10px rgba(255, 140, 0, 0.8); }
         .marcador-azul { background-color: #00BFFF; box-shadow: 0 0 10px rgba(0, 191, 255, 0.8); }
         .marcador-verde { background-color: #2ECC71; box-shadow: 0 0 10px rgba(46, 204, 113, 0.8); }
+        .marcador-rojo { background-color: #FF3366; box-shadow: 0 0 10px rgba(255, 51, 102, 0.85); }
+        .marcador-diamante { background-color: rgba(100, 255, 218, 0.18); border-color: #64FFDA; box-shadow: 0 0 10px rgba(100, 255, 218, 0.8); }
 
-        /* POPOVER SELECTOR DE COLOR AL DAR CLIC */
+        /* POPOVER SELECTOR DE COLOR / MARCADOR AL DAR CLIC */
         .popover-marcador {
             display: none;
             position: absolute;
@@ -118,7 +123,7 @@
             border: 2px solid var(--acento-amarillo);
             border-radius: 10px;
             padding: 8px 10px;
-            gap: 10px;
+            gap: 9px;
             align-items: center;
             z-index: 1500;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.9);
@@ -133,6 +138,12 @@
             border: 2px solid rgba(255, 255, 255, 0.85);
             cursor: pointer;
             transition: transform 0.15s, box-shadow 0.15s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            line-height: 1;
+            padding: 0;
         }
         .opcion-color-btn:hover { transform: scale(1.2); }
         .opcion-color-btn.seleccionado { outline: 2px solid #FFFFFF; outline-offset: 2px; transform: scale(1.1); }
@@ -746,7 +757,7 @@
             document.getElementById('dia-actual-header').textContent = textoF.replace(',', '').replace(' de 20', ' del 20').toUpperCase();
         }
 
-        // ==================== MARCADOR INTERACTIVO DE COLOR (INDIVIDUAL O CONJUNTO) ====================
+        // ==================== MARCADOR INTERACTIVO DE COLOR / EMOJI (INDIVIDUAL O CONJUNTO) ====================
         function abrirSelectorMarcador(event, idPopover) {
             event.stopPropagation();
             const actual = document.getElementById(idPopover);
@@ -792,7 +803,7 @@
                 if (!res.ok) {
                     coloresPrevios.forEach(({ item, color }) => { item.marcador_color = color; });
                     renderizarVistas();
-                    alert('No se pudo guardar el color del marcador.');
+                    alert('No se pudo guardar el marcador.');
                 }
             } catch (error) {
                 coloresPrevios.forEach(({ item, color }) => { item.marcador_color = color; });
@@ -1063,8 +1074,9 @@
                     let fechaCorta = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getFullYear()).slice(-2)}`;
                     let horaTexto = d.toLocaleString('en-US', { hour: '2-digit', minute:'2-digit', hour12: true });
 
-                    let colorMarcador = ['amarillo', 'naranja', 'azul', 'verde'].includes(c.marcador_color) ? c.marcador_color : 'amarillo';
+                    let colorMarcador = ['amarillo', 'naranja', 'azul', 'verde', 'rojo', 'diamante'].includes(c.marcador_color) ? c.marcador_color : 'amarillo';
                     let idPopover = `pop-${prefijoVista}-${c.id}`;
+                    let contenidoMarcador = colorMarcador === 'diamante' ? '💎' : '';
 
                     return `<div class="fila-item grid-clientes ${claseFilaExtra}">
                         <div style="font-weight:bold; color:var(--acento-amarillo); line-height: 1.2;">${fechaCorta}<br><span style="font-size: 0.8rem; color: var(--texto-secundario);">${horaTexto}</span></div>
@@ -1078,12 +1090,14 @@
                         <div class="perfil-wrapper" style="color:var(--urgencia-baja);">${avatarVisual} ${c.facilitador}</div>
                         <div class="estatus-marcador-wrapper">
                             <span class="badge ${claseEstatus}">${estatusFinal}</span>
-                            <button type="button" class="btn-marcador marcador-${colorMarcador}" title="Cambiar color de marcador" onclick="abrirSelectorMarcador(event, '${idPopover}')"></button>
+                            <button type="button" class="btn-marcador marcador-${colorMarcador}" title="Cambiar marcador" onclick="abrirSelectorMarcador(event, '${idPopover}')">${contenidoMarcador}</button>
                             <div id="${idPopover}" class="popover-marcador" onclick="event.stopPropagation()">
                                 <button type="button" class="opcion-color-btn marcador-amarillo ${colorMarcador === 'amarillo' ? 'seleccionado' : ''}" title="Amarillo" onclick="cambiarColorMarcador(event, ${c.id}, 'amarillo')"></button>
                                 <button type="button" class="opcion-color-btn marcador-naranja ${colorMarcador === 'naranja' ? 'seleccionado' : ''}" title="Naranja" onclick="cambiarColorMarcador(event, ${c.id}, 'naranja')"></button>
                                 <button type="button" class="opcion-color-btn marcador-azul ${colorMarcador === 'azul' ? 'seleccionado' : ''}" title="Azul" onclick="cambiarColorMarcador(event, ${c.id}, 'azul')"></button>
                                 <button type="button" class="opcion-color-btn marcador-verde ${colorMarcador === 'verde' ? 'seleccionado' : ''}" title="Verde" onclick="cambiarColorMarcador(event, ${c.id}, 'verde')"></button>
+                                <button type="button" class="opcion-color-btn marcador-rojo ${colorMarcador === 'rojo' ? 'seleccionado' : ''}" title="Rojo" onclick="cambiarColorMarcador(event, ${c.id}, 'rojo')"></button>
+                                <button type="button" class="opcion-color-btn marcador-diamante ${colorMarcador === 'diamante' ? 'seleccionado' : ''}" title="Diamante" onclick="cambiarColorMarcador(event, ${c.id}, 'diamante')">💎</button>
                             </div>
                         </div>
                     </div>`;
