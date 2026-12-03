@@ -121,13 +121,13 @@ export default async function handler(req, res) {
             return res.status(201).json(registrosCreados);
         }
 
-        // ACTUALIZAR COLOR DEL MARCADOR DESDE EL TABLERO (INDIVIDUAL O POR CONJUNTO/GRUPO)
+        // ACTUALIZAR MARCADOR DESDE EL TABLERO (INDIVIDUAL O POR CONJUNTO/GRUPO)
         if (req.method === 'PATCH') {
             const { id, marcador_color } = req.body;
-            const coloresValidos = ['amarillo', 'naranja', 'azul', 'verde'];
+            const marcadoresValidos = ['amarillo', 'naranja', 'azul', 'verde', 'rojo', 'diamante'];
 
-            if (!id || !coloresValidos.includes(marcador_color)) {
-                return res.status(400).json({ error: 'ID o color de marcador no válido.' });
+            if (!id || !marcadoresValidos.includes(marcador_color)) {
+                return res.status(400).json({ error: 'ID o marcador no válido.' });
             }
 
             const prevRes = await pool.query('SELECT * FROM clientes_agenda WHERE id = $1', [id]);
@@ -135,7 +135,7 @@ export default async function handler(req, res) {
                 return res.status(404).json({ error: 'Formación no encontrada.' });
             }
             const prev = prevRes.rows[0];
-            const colorAnterior = (prev.marcador_color || 'amarillo').toUpperCase();
+            const marcadorAnterior = (prev.marcador_color || 'amarillo').toUpperCase();
 
             const result = prev.grupo_id
                 ? await pool.query(
@@ -156,7 +156,7 @@ export default async function handler(req, res) {
                 'EDITAR',
                 'Formaciones',
                 resumenMov,
-                `Color de marcador: ${colorAnterior} → ${marcador_color.toUpperCase()}`
+                `Marcador: ${marcadorAnterior} → ${marcador_color.toUpperCase()}`
             );
 
             return res.status(200).json({
