@@ -60,14 +60,33 @@ export default async function handler(req, res) {
 
     try {
         if (req.method === 'GET') {
+            const soloActivas = req.query?.solo_activas === '1';
+
+            const filtroSQL = soloActivas
+                ? `WHERE DATE(c.fecha_atencion) >= (NOW() AT TIME ZONE 'America/Caracas')::date
+                     AND LOWER(COALESCE(c.estatus, '')) NOT IN ('finalizado', 'finalizada', 'completado', 'completada')`
+                : '';
+
             const result = await pool.query(`
-                SELECT c.*, 
+                SELECT c.id,
+                       c.fecha_atencion,
+                       c.nombre_cliente,
+                       c.lugar_atencion,
+                       c.ciudad,
+                       c.accion_formacion,
+                       c.facilitador,
+                       c.facilitador_id,
+                       c.estatus,
+                       c.participantes,
+                       c.duracion_curso,
+                       c.grupo_id,
                        COALESCE(c.marcador_color, 'amarillo') AS marcador_color,
                        COALESCE(d.logo_url, c.logo_url, 'COFTAH.png.png') AS logo_url_final,
                        p.foto_url AS facilitador_foto
                 FROM clientes_agenda c
                 LEFT JOIN directorio_clientes d ON c.nombre_cliente = d.nombre
                 LEFT JOIN personal p ON c.facilitador_id = p.id
+                ${filtroSQL}
                 ORDER BY c.fecha_atencion ASC
             `);
             return res.status(200).json(result.rows);
