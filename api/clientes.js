@@ -62,13 +62,10 @@ export default async function handler(req, res) {
         if (req.method === 'GET') {
             const soloActivas = req.query?.solo_activas === '1';
 
-            // Excluye únicamente las finalizadas; mantiene en proceso, programadas y canceladas
+            // Criterio de tiempo: de hoy hacia el futuro se descarga todo (en proceso, programadas y canceladas).
+            // De ayer hacia el pasado (finalizadas y canceladas pasadas) solo se descarga al encender el switch.
             const filtroSQL = soloActivas
-                ? `WHERE LOWER(COALESCE(c.estatus, '')) IN ('cancelado', 'cancelada')
-                      OR (
-                          DATE(c.fecha_atencion) >= (NOW() AT TIME ZONE 'America/Caracas')::date
-                          AND LOWER(COALESCE(c.estatus, '')) NOT IN ('finalizado', 'finalizada', 'completado', 'completada')
-                      )`
+                ? `WHERE DATE(c.fecha_atencion) >= (NOW() AT TIME ZONE 'America/Caracas')::date`
                 : '';
 
             const result = await pool.query(`
