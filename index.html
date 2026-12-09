@@ -6,6 +6,7 @@
     <title>Dashboard COFTAH</title>
     <link rel="icon" type="image/png" href="COFTAH.png.png">
     <link rel="apple-touch-icon" href="COFTAH.png.png">
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
     <style>
         :root { --bg-principal: #0A192F; --bg-paneles: #112240; --texto-principal: #FFFFFF; --texto-secundario: #8892B0; --acento-amarillo: #FFD700; --urgencia-baja: #64FFDA; --urgencia-media: #FFD700; --urgencia-alta: #FF8C00; --urgencia-critica: #FF3366; --completado: #2E8B57; --en-proceso: #00BFFF; --cancelado: #4B5563; }
         
@@ -49,7 +50,7 @@
         
         .menu-container { position: relative; }
         .btn-hamburguesa { background: none; border: none; color: var(--texto-principal); font-size: 2.2rem; cursor: pointer; padding: 0 10px; }
-        .menu-desplegable { display: none; position: absolute; top: 110%; right: 0; background-color: var(--bg-paneles); border: 1px solid var(--texto-secundario); border-radius: 8px; padding: 15px; z-index: 1000; min-width: 280px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); flex-direction: column; gap: 10px; }
+        .menu-desplegable { display: none; position: absolute; top: 110%; right: 0; background-color: var(--bg-paneles); border: 1px solid var(--texto-secundario); border-radius: 8px; padding: 15px; z-index: 1000; min-width: 295px; max-height: 85vh; overflow-y: auto; box-shadow: 0 10px 30px rgba(0,0,0,0.8); flex-direction: column; gap: 10px; }
         .menu-desplegable.show { display: flex; }
         .menu-item { background-color: transparent; color: var(--texto-secundario); border: none; padding: 12px; text-align: left; font-size: 1.1rem; font-weight: bold; cursor: pointer; border-radius: 5px; text-transform: uppercase; }
         .menu-item:hover { background-color: rgba(255, 215, 0, 0.1); color: var(--texto-principal); }
@@ -60,6 +61,24 @@
         .filtros-semanales input[type="text"] { cursor: text; }
         .filtros-semanales input[type="text"]::placeholder { color: var(--texto-secundario); font-weight: normal; }
         ::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; }
+
+        /* CONTROLES DE OPTMIZACIÓN Y EXPORTACIÓN EXCEL EN EL MENÚ */
+        .opciones-menu-extra { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 14px; }
+        .switch-finalizadas-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; background-color: rgba(10, 25, 47, 0.85); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 7px; padding: 10px 12px; cursor: pointer; transition: border-color 0.25s; }
+        .switch-finalizadas-box:hover { border-color: var(--acento-amarillo); }
+        .switch-info { display: flex; flex-direction: column; gap: 2px; }
+        .switch-titulo { font-size: 0.92rem; font-weight: bold; color: var(--texto-principal); }
+        .switch-subtitulo { font-size: 0.74rem; color: var(--texto-secundario); }
+        .switch-toggle { position: relative; display: inline-block; width: 46px; height: 25px; flex-shrink: 0; }
+        .switch-toggle input { opacity: 0; width: 0; height: 0; }
+        .switch-slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #334155; transition: 0.3s; border-radius: 25px; border: 1px solid rgba(255,255,255,0.2); }
+        .switch-slider:before { position: absolute; content: ""; height: 17px; width: 17px; left: 3px; bottom: 3px; background-color: #FFFFFF; transition: 0.3s; border-radius: 50%; }
+        .switch-toggle input:checked + .switch-slider { background-color: var(--completado); border-color: var(--urgencia-baja); box-shadow: 0 0 8px rgba(100, 255, 218, 0.45); }
+        .switch-toggle input:checked + .switch-slider:before { transform: translateX(21px); }
+
+        .btn-exportar-excel { width: 100%; background-color: rgba(46, 139, 87, 0.22); color: #64FFDA; border: 1px solid #2E8B57; padding: 11px 14px; border-radius: 7px; font-size: 0.95rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.25s; text-transform: uppercase; }
+        .btn-exportar-excel:hover { background-color: #2E8B57; color: #FFFFFF; box-shadow: 0 0 12px rgba(46, 139, 87, 0.55); }
+        .btn-exportar-excel:active { transform: scale(0.97); }
         
         .vista { display: none; background-color: var(--bg-paneles); flex: 1 1 auto; min-height: 0; border-radius: 12px; padding: 20px; flex-direction: column; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5); overflow: hidden; }
         .vista.active { display: flex !important; }
@@ -619,6 +638,24 @@
                             </select>
                         </div>
                     </div>
+
+                    <!-- SWITCH DE FINALIZADAS (APAGADO POR DEFECTO) Y EXPORTAR EXCEL EN NAVEGADOR -->
+                    <div class="opciones-menu-extra">
+                        <label class="switch-finalizadas-box" for="switch-finalizadas">
+                            <div class="switch-info">
+                                <span class="switch-titulo">Mostrar finalizadas</span>
+                                <span class="switch-subtitulo" id="estado-switch-finalizadas">Solo en proceso y programadas</span>
+                            </div>
+                            <span class="switch-toggle">
+                                <input type="checkbox" id="switch-finalizadas" onchange="toggleMostrarFinalizadas()">
+                                <span class="switch-slider"></span>
+                            </span>
+                        </label>
+
+                        <button type="button" class="btn-exportar-excel" onclick="exportarVistaExcel()">
+                            <span>📊</span> Exportar Excel (.xlsx)
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -906,14 +943,28 @@
             }
         }
 
-        // ==================== CARGA Y SINCRONIZACIÓN DE DATOS ====================
+        // ==================== CONTROL DE SWITCH FINALIZADAS Y CARGA DE DATOS ====================
         let clientes = []; let tareas = [];
         let tareasAvisadas = new Set(); let esPrimeraCarga = true;
+        let vistaActual = 'clientes';
+        let datosVisiblesActuales = [];
+
+        function toggleMostrarFinalizadas() {
+            const sw = document.getElementById('switch-finalizadas');
+            const sub = document.getElementById('estado-switch-finalizadas');
+            if (sub) {
+                sub.textContent = sw && sw.checked
+                    ? 'Incluyendo historial finalizado'
+                    : 'Solo en proceso y programadas';
+            }
+            cargarDatos();
+        }
 
         async function cargarDatos() {
             const ind = document.getElementById('estado-conexion');
             const btnSinc = document.getElementById('btn-sincronizar');
             const iconoSync = document.getElementById('icono-sync');
+            const mostrarFinalizadas = document.getElementById('switch-finalizadas')?.checked === true;
             
             ind.innerHTML = `<div class="punto-verde" style="background-color: var(--acento-amarillo); box-shadow: 0 0 8px var(--acento-amarillo);"></div> <span style="color: var(--acento-amarillo);">Descargando...</span>`;
             btnSinc.disabled = true;
@@ -922,9 +973,10 @@
             try {
                 const conf = { cache: 'no-store', headers: { 'Pragma': 'no-cache', 'Cache-Control': 'no-cache' } };
                 const ts = new Date().getTime();
+                const urlClientes = `/api/clientes?t=${ts}${mostrarFinalizadas ? '' : '&solo_activas=1'}`;
                 
                 const [resClientes, resTareas, resNotifs] = await Promise.all([
-                    fetch('/api/clientes?t=' + ts, conf),
+                    fetch(urlClientes, conf),
                     fetch('/api/tareas?t=' + ts, conf),
                     fetch('/api/movimientos?notif_hoy=1&t=' + ts, conf)
                 ]);
@@ -991,6 +1043,7 @@
         }
 
         function cambiarVista(vistaId) {
+            vistaActual = vistaId;
             document.querySelectorAll('.vista').forEach(v => v.classList.remove('active'));
             document.querySelectorAll('.menu-item').forEach(b => b.classList.remove('active'));
             document.getElementById(`vista-${vistaId}`).classList.add('active');
@@ -1030,12 +1083,25 @@
             renderizarVistas();
         }
 
+        function obtenerEstatusClienteVisual(c, hoyReal, aplicarHoyFuerte = true) {
+            let d = parseFechaLocal(c.fecha_atencion);
+            let dSoloFecha = new Date(d); dSoloFecha.setHours(0,0,0,0);
+            let esEsteHoy = (dSoloFecha.getTime() === hoyReal.getTime());
+            let esPasado = (dSoloFecha.getTime() < hoyReal.getTime());
+
+            if (c.estatus === 'cancelado') return 'CANCELADA';
+            if (esPasado) return 'FINALIZADA';
+            if (aplicarHoyFuerte && esEsteHoy) return 'EN PROCESO';
+            return String(c.estatus || 'PROGRAMADO').toUpperCase();
+        }
+
         function renderizarVistas() {
             const diaFiltro = document.getElementById('filtro-dia').value;
             const filtroFac = document.getElementById('filtro-facilitador').value;
             const filtroResp = document.getElementById('filtro-responsable').value;
             const filtroCli = document.getElementById('filtro-cliente').value;
             const terminoBusqueda = document.getElementById('buscador-index').value.toLowerCase();
+            const mostrarFinalizadas = document.getElementById('switch-finalizadas')?.checked === true;
             
             let fechaCabecera = parseFechaLocal(diaFiltro + "T00:00:00");
             let textoF = fechaCabecera.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
@@ -1104,6 +1170,7 @@
                 }).join('');
             };
 
+            // VISTA 1: CRONOGRAMA POR DÍA
             const contC = document.getElementById('lista-clientes');
             const filtC = clientes.filter(c => {
                 let d = parseFechaLocal(c.fecha_atencion);
@@ -1120,9 +1187,16 @@
                               
                 return pasaDia && pasaFac && pasaCli && pasaBus;
             });
-            if (filtC.length === 0) contC.innerHTML = `<div style="text-align:center; padding:30px; color:var(--texto-secundario); font-size:1.1rem;">No hay formaciones que coincidan con la búsqueda.</div>`;
-            else contC.innerHTML = mapearClientes(filtC, true, 'dia');
+            if (filtC.length === 0) {
+                const avisoSwitch = (!mostrarFinalizadas && diaFiltro < obtenerFechaHoyStr())
+                    ? ' (Enciende "Mostrar finalizadas" en el menú para consultar fechas anteriores).'
+                    : '.';
+                contC.innerHTML = `<div style="text-align:center; padding:30px; color:var(--texto-secundario); font-size:1.1rem;">No hay formaciones que coincidan con la búsqueda${avisoSwitch}</div>`;
+            } else {
+                contC.innerHTML = mapearClientes(filtC, true, 'dia');
+            }
 
+            // VISTA 2: CRONOGRAMA GENERAL
             const contG = document.getElementById('lista-general');
             let filtG = clientes.filter(c => {
                 let pasaFac = filtroFac === 'TODOS' || c.facilitador === filtroFac;
@@ -1136,6 +1210,7 @@
                 return pasaFac && pasaCli && pasaBus;
             });
             
+            let listaOrdenadaGeneral = [];
             if (filtG.length === 0) {
                 contG.innerHTML = `<div style="text-align:center; padding:30px; color:var(--texto-secundario); font-size:1.1rem;">No hay formaciones que coincidan con la búsqueda.</div>`;
             } else {
@@ -1151,10 +1226,11 @@
                 });
                 
                 formacionesPasado.sort((a, b) => parseFechaLocal(b.fecha_atencion) - parseFechaLocal(a.fecha_atencion));
-                let listaOrdenada = [...formacionesHoy, ...formacionesFuturo, ...formacionesPasado];
-                contG.innerHTML = mapearClientes(listaOrdenada, true, 'gen');
+                listaOrdenadaGeneral = [...formacionesHoy, ...formacionesFuturo, ...formacionesPasado];
+                contG.innerHTML = mapearClientes(listaOrdenadaGeneral, true, 'gen');
             }
 
+            // VISTA 4: DELEGACIÓN DE FUNCIONES
             const contT = document.getElementById('lista-tareas');
             const filtT = tareas.filter(t => {
                 let d = parseFechaLocal(t.fecha_limite);
@@ -1196,7 +1272,134 @@
                 });
             }
 
+            // SINCRONIZAR EN MEMORIA EXACTAMENTE LO QUE SE MUESTRA EN LA VISTA ACTIVA PARA EXPORTAR A EXCEL
+            if (vistaActual === 'clientes') {
+                datosVisiblesActuales = filtC;
+            } else if (vistaActual === 'general') {
+                datosVisiblesActuales = listaOrdenadaGeneral;
+            } else if (vistaActual === 'tareas') {
+                datosVisiblesActuales = filtT;
+            } else if (vistaActual === 'almanaque') {
+                datosVisiblesActuales = [...clientes].sort((a, b) => parseFechaLocal(a.fecha_atencion) - parseFechaLocal(b.fecha_atencion));
+            }
+
             renderizarAlmanaque();
+        }
+
+        // ==================== EXPORTACIÓN A EXCEL (.XLSX) 100 % EN EL NAVEGADOR ====================
+        function limpiarTextoArchivo(texto) {
+            return String(texto || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-zA-Z0-9_-]+/g, '_')
+                .replace(/^_+|_+$/g, '')
+                .substring(0, 35);
+        }
+
+        function exportarVistaExcel() {
+            if (typeof XLSX === 'undefined') {
+                alert('La librería de Excel aún está cargando. Intenta de nuevo en unos segundos.');
+                return;
+            }
+
+            if (!datosVisiblesActuales || datosVisiblesActuales.length === 0) {
+                alert('No hay registros visibles con los filtros actuales para exportar.');
+                return;
+            }
+
+            const diaFiltro = document.getElementById('filtro-dia').value;
+            const filtroFac = document.getElementById('filtro-facilitador').value;
+            const filtroResp = document.getElementById('filtro-responsable').value;
+            const filtroCli = document.getElementById('filtro-cliente').value;
+            const terminoBusqueda = document.getElementById('buscador-index').value.trim();
+
+            let hoyReal = new Date();
+            hoyReal.setHours(0, 0, 0, 0);
+
+            let filasExcel = [];
+            let nombreHoja = 'Reporte';
+            let partesNombre = ['COFTAH'];
+
+            if (vistaActual === 'tareas') {
+                nombreHoja = 'Delegacion_Funciones';
+                partesNombre.push('Delegacion_Funciones');
+                if (diaFiltro) partesNombre.push(diaFiltro);
+                if (filtroResp !== 'TODOS') partesNombre.push(limpiarTextoArchivo(filtroResp));
+
+                filasExcel = datosVisiblesActuales.map(t => {
+                    const d = parseFechaLocal(t.fecha_limite);
+                    const fechaStr = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+                    const horaStr = d.toLocaleString('en-US', { hour12: true, hour: '2-digit', minute: '2-digit' });
+                    const estatusStr = t.completada ? 'COMPLETADA' : String(t.urgencia || 'PENDIENTE').replace('_', ' ').toUpperCase();
+
+                    return {
+                        'Fecha Límite': fechaStr,
+                        'Hora Límite': horaStr,
+                        'Responsable': t.responsable || '',
+                        'Tipo': t.tipo_tarea === 'vinculada' ? 'Vinculada' : 'Aislada',
+                        'Cliente / Formación': t.nombre_cliente ? `${t.nombre_cliente} - ${t.accion_formacion || ''}` : 'N/A',
+                        'Tarea Asignada': t.descripcion || '',
+                        'Estatus': estatusStr
+                    };
+                });
+            } else {
+                const tituloVista = vistaActual === 'general'
+                    ? 'Cronograma_General'
+                    : (vistaActual === 'almanaque' ? 'Almanaque_Actividades' : 'Cronograma_Actividades');
+
+                nombreHoja = tituloVista;
+                partesNombre.push(tituloVista);
+
+                if (vistaActual === 'clientes' && diaFiltro) partesNombre.push(diaFiltro);
+                if (vistaActual !== 'almanaque') {
+                    if (filtroCli !== 'TODOS') partesNombre.push(limpiarTextoArchivo(filtroCli));
+                    if (filtroFac !== 'TODOS') partesNombre.push(limpiarTextoArchivo(filtroFac));
+                }
+
+                filasExcel = datosVisiblesActuales.map(c => {
+                    const d = parseFechaLocal(c.fecha_atencion);
+                    const fechaStr = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+                    const horaStr = d.toLocaleString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+                    const estatusStr = obtenerEstatusClienteVisual(c, hoyReal, true);
+
+                    return {
+                        'Fecha': fechaStr,
+                        'Hora': horaStr,
+                        'Cliente': c.nombre_cliente || '',
+                        'Lugar': c.lugar_atencion || '',
+                        'Ciudad': c.ciudad || '',
+                        'Participantes': Number(c.participantes) || 0,
+                        'Acción de Formación': c.accion_formacion || '',
+                        'Duración': c.duracion_curso || '-',
+                        'Facilitador': c.facilitador || '',
+                        'Estatus': estatusStr,
+                        'Marcador': String(c.marcador_color || 'amarillo').toUpperCase()
+                    };
+                });
+            }
+
+            if (terminoBusqueda && vistaActual !== 'almanaque') {
+                partesNombre.push(limpiarTextoArchivo(terminoBusqueda));
+            }
+
+            const ws = XLSX.utils.json_to_sheet(filasExcel);
+
+            // Ajuste automático del ancho de columnas para mejor lectura en Excel
+            const encabezados = Object.keys(filasExcel[0]);
+            ws['!cols'] = encabezados.map(key => {
+                const maxLen = Math.max(
+                    key.length,
+                    ...filasExcel.map(row => String(row[key] ?? '').length)
+                );
+                return { wch: Math.min(Math.max(maxLen + 3, 12), 48) };
+            });
+
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, nombreHoja);
+
+            const nombreArchivo = `${partesNombre.filter(Boolean).join('_')}.xlsx`;
+            XLSX.writeFile(wb, nombreArchivo);
+            document.getElementById('menu-desplegable').classList.remove('show');
         }
 
         function renderizarAlmanaque() {
