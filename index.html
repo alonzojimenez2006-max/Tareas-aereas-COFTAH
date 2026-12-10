@@ -45,24 +45,31 @@
         @keyframes titilar { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
 
         .reloj { font-size: 1.8rem; font-weight: bold; color: var(--acento-amarillo); font-family: monospace; display: flex; align-items: center; }
-        #dia-actual-header { color: var(--texto-principal); font-size: 1.2rem; margin-right: 10px; font-family: 'Segoe UI', sans-serif; text-transform: uppercase; }
+        #dia-actual-header { color: var(--texto-principal); font-size: 1.15rem; margin-right: 10px; font-family: 'Segoe UI', sans-serif; text-transform: uppercase; }
         .separador-reloj { color: var(--texto-secundario); margin: 0 10px; }
         
         .menu-container { position: relative; }
         .btn-hamburguesa { background: none; border: none; color: var(--texto-principal); font-size: 2.2rem; cursor: pointer; padding: 0 10px; }
-        .menu-desplegable { display: none; position: absolute; top: 110%; right: 0; background-color: var(--bg-paneles); border: 1px solid var(--texto-secundario); border-radius: 8px; padding: 15px; z-index: 1000; min-width: 295px; max-height: 85vh; overflow-y: auto; box-shadow: 0 10px 30px rgba(0,0,0,0.8); flex-direction: column; gap: 10px; }
+        .menu-desplegable { display: none; position: absolute; top: 110%; right: 0; background-color: var(--bg-paneles); border: 1px solid var(--texto-secundario); border-radius: 8px; padding: 15px; z-index: 1000; min-width: 310px; max-height: 85vh; overflow-y: auto; box-shadow: 0 10px 30px rgba(0,0,0,0.8); flex-direction: column; gap: 10px; }
         .menu-desplegable.show { display: flex; }
         .menu-item { background-color: transparent; color: var(--texto-secundario); border: none; padding: 12px; text-align: left; font-size: 1.1rem; font-weight: bold; cursor: pointer; border-radius: 5px; text-transform: uppercase; }
         .menu-item:hover { background-color: rgba(255, 215, 0, 0.1); color: var(--texto-principal); }
         .menu-item.active { background-color: rgba(255, 215, 0, 0.15); color: var(--acento-amarillo); border-left: 4px solid var(--acento-amarillo); }
         
         .filtros-semanales { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px; }
-        .filtros-semanales select, .filtros-semanales input[type="date"], .filtros-semanales input[type="text"] { width: 100%; background-color: var(--bg-principal); color: var(--texto-principal); border: 1px solid var(--texto-secundario); padding: 10px; font-size: 1rem; font-weight: bold; border-radius: 5px; cursor: pointer; outline: none; }
+        .filtros-semanales label { display: block; font-size: 0.85rem; color: var(--texto-secundario); margin-bottom: 4px; font-weight: 600; text-transform: uppercase; }
+        .filtros-semanales select,
+        .filtros-semanales input[type="date"],
+        .filtros-semanales input[type="week"],
+        .filtros-semanales input[type="month"],
+        .filtros-semanales input[type="text"] { width: 100%; background-color: var(--bg-principal); color: var(--texto-principal); border: 1px solid var(--texto-secundario); padding: 10px; font-size: 1rem; font-weight: bold; border-radius: 5px; cursor: pointer; outline: none; }
         .filtros-semanales input[type="text"] { cursor: text; }
         .filtros-semanales input[type="text"]::placeholder { color: var(--texto-secundario); font-weight: normal; }
+        .rango-periodo-info { font-size: 0.78rem; color: var(--urgencia-baja); margin-top: 5px; font-weight: 600; }
+        .aviso-periodo-pasado { font-size: 0.74rem; color: var(--acento-amarillo); margin-top: 4px; line-height: 1.3; }
         ::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; }
 
-        /* CONTROLES DE OPTMIZACIÓN Y EXPORTACIÓN EXCEL EN EL MENÚ */
+        /* CONTROLES DE OPTIMIZACIÓN Y EXPORTACIÓN EXCEL EN EL MENÚ */
         .opciones-menu-extra { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 14px; }
         .switch-finalizadas-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; background-color: rgba(10, 25, 47, 0.85); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 7px; padding: 10px 12px; cursor: pointer; transition: border-color 0.25s; }
         .switch-finalizadas-box:hover { border-color: var(--acento-amarillo); }
@@ -76,7 +83,7 @@
         .switch-toggle input:checked + .switch-slider { background-color: var(--completado); border-color: var(--urgencia-baja); box-shadow: 0 0 8px rgba(100, 255, 218, 0.45); }
         .switch-toggle input:checked + .switch-slider:before { transform: translateX(21px); }
 
-        .btn-exportar-excel { width: 100%; background-color: rgba(46, 139, 87, 0.22); color: #64FFDA; border: 1px solid #2E8B57; padding: 11px 14px; border-radius: 7px; font-size: 0.95rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.25s; text-transform: uppercase; }
+        .btn-exportar-excel { width: 100%; background-color: rgba(46, 139, 87, 0.22); color: #64FFDA; border: 1px solid #2E8B57; padding: 11px 14px; border-radius: 7px; font-size: 0.92rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.25s; text-transform: uppercase; }
         .btn-exportar-excel:hover { background-color: #2E8B57; color: #FFFFFF; box-shadow: 0 0 12px rgba(46, 139, 87, 0.55); }
         .btn-exportar-excel:active { transform: scale(0.97); }
         
@@ -612,26 +619,49 @@
                             <input type="text" id="buscador-index" placeholder="Cliente, acción o facilitador..." onkeyup="renderizarVistas()">
                         </div>
 
-                        <div id="contenedor-filtro-dia">
-                            <label>Filtrar por Día</label>
-                            <input type="date" id="filtro-dia" onchange="renderizarVistas()">
+                        <!-- FILTRO POR PERIODO: DÍA, SEMANA, MES O TODO -->
+                        <div id="contenedor-filtro-periodo">
+                            <label>Filtrar por Periodo</label>
+                            <select id="tipo-filtro-fecha" onchange="cambiarTipoFiltroFecha()">
+                                <option value="dia">Por Día</option>
+                                <option value="semana">Por Semana</option>
+                                <option value="mes">Por Mes</option>
+                                <option value="todos">Todas las fechas</option>
+                            </select>
+
+                            <div id="box-input-dia" style="margin-top: 8px;">
+                                <input type="date" id="filtro-dia" onchange="sincronizarSelectoresDesdeDia()">
+                            </div>
+
+                            <div id="box-input-semana" style="display: none; margin-top: 8px;">
+                                <input type="week" id="filtro-semana" onchange="renderizarVistas()">
+                                <div class="rango-periodo-info" id="texto-rango-semana"></div>
+                            </div>
+
+                            <div id="box-input-mes" style="display: none; margin-top: 8px;">
+                                <input type="month" id="filtro-mes" onchange="renderizarVistas()">
+                            </div>
+
+                            <div class="aviso-periodo-pasado" id="aviso-periodo-historial" style="display: none;">
+                                💡 Para incluir días pasados en pantalla y Excel, activa "Mostrar finalizadas".
+                            </div>
                         </div>
                         
-                        <div id="contenedor-filtro-cliente" style="display: block; margin-top: 10px;">
+                        <div id="contenedor-filtro-cliente" style="display: block; margin-top: 6px;">
                             <label>Filtrar por Empresa</label>
                             <select id="filtro-cliente" onchange="renderizarVistas()">
                                 <option value="TODOS">Todas las empresas</option>
                             </select>
                         </div>
 
-                        <div id="contenedor-filtro-facilitador" style="display: block; margin-top: 10px;">
+                        <div id="contenedor-filtro-facilitador" style="display: block; margin-top: 6px;">
                             <label>Filtrar por Facilitador</label>
                             <select id="filtro-facilitador" onchange="renderizarVistas()">
                                 <option value="TODOS">Todos los facilitadores</option>
                             </select>
                         </div>
 
-                        <div id="contenedor-filtro-responsable" style="display: none; margin-top: 10px;">
+                        <div id="contenedor-filtro-responsable" style="display: none; margin-top: 6px;">
                             <label>Filtrar por Responsable</label>
                             <select id="filtro-responsable" onchange="renderizarVistas()">
                                 <option value="TODOS">Todos los responsables</option>
@@ -644,7 +674,7 @@
                         <label class="switch-finalizadas-box" for="switch-finalizadas">
                             <div class="switch-info">
                                 <span class="switch-titulo">Mostrar finalizadas</span>
-                                <span class="switch-subtitulo" id="estado-switch-finalizadas">Solo en proceso y programadas</span>
+                                <span class="switch-subtitulo" id="estado-switch-finalizadas">Activas, programadas y canceladas</span>
                             </div>
                             <span class="switch-toggle">
                                 <input type="checkbox" id="switch-finalizadas" onchange="toggleMostrarFinalizadas()">
@@ -652,8 +682,8 @@
                             </span>
                         </label>
 
-                        <button type="button" class="btn-exportar-excel" onclick="exportarVistaExcel()">
-                            <span>📊</span> Exportar Excel (.xlsx)
+                        <button type="button" class="btn-exportar-excel" id="btn-exportar-excel" onclick="exportarVistaExcel()">
+                            <span>📊</span> <span id="texto-btn-excel">Exportar Excel (.xlsx)</span>
                         </button>
                     </div>
                 </div>
@@ -783,15 +813,114 @@
             return `${yyyy}-${mm}-${dd}`;
         }
 
+        function obtenerSemanaISOStr(fecha = new Date()) {
+            const d = new Date(Date.UTC(fecha.getFullYear(), fecha.getMonth(), fecha.getDate()));
+            const dayNum = d.getUTCDay() || 7;
+            d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+            const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+            const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+            return `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
+        }
+
+        function obtenerRangoSemanaISO(semanaStr) {
+            if (!semanaStr || !semanaStr.includes('-W')) return null;
+            const [anioStr, semStr] = semanaStr.split('-W');
+            const anio = parseInt(anioStr, 10);
+            const semana = parseInt(semStr, 10);
+            if (isNaN(anio) || isNaN(semana)) return null;
+
+            const jan4 = new Date(anio, 0, 4);
+            const dayOfWeek = jan4.getDay() || 7;
+            const lunesSemana1 = new Date(anio, 0, 4 - dayOfWeek + 1);
+            const inicio = new Date(lunesSemana1);
+            inicio.setDate(lunesSemana1.getDate() + (semana - 1) * 7);
+            inicio.setHours(0, 0, 0, 0);
+
+            const fin = new Date(inicio);
+            fin.setDate(inicio.getDate() + 6);
+            fin.setHours(23, 59, 59, 999);
+
+            const fmtInput = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+            const fmtVis = (dt) => `${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')}/${dt.getFullYear()}`;
+            const fmtCorto = (dt) => `${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')}`;
+
+            return {
+                semanaNum: semana,
+                anio,
+                inicio,
+                fin,
+                inicioStr: fmtInput(inicio),
+                finStr: fmtInput(fin),
+                textoRango: `${fmtVis(inicio)} al ${fmtVis(fin)}`,
+                textoCorto: `${fmtCorto(inicio)} AL ${fmtVis(fin)}`
+            };
+        }
+
+        function formatearMesAnio(mesStr) {
+            if (!mesStr || !mesStr.includes('-')) return '';
+            const [anio, mes] = mesStr.split('-');
+            const meses = ['ENERO', 'FEBRERO', 'MARZO', 'ABRIL', 'MAYO', 'JUNIO', 'JULIO', 'AGOSTO', 'SEPTIEMBRE', 'OCTUBRE', 'NOVIEMBRE', 'DICIEMBRE'];
+            const idx = parseInt(mes, 10) - 1;
+            return idx >= 0 && idx < 12 ? `${meses[idx]} DEL ${anio}` : mesStr;
+        }
+
         let fechaDiaActivo = obtenerFechaHoyStr();
 
         function inicializarFechas() {
             let hoy = new Date();
             fechaDiaActivo = obtenerFechaHoyStr();
             document.getElementById('filtro-dia').value = fechaDiaActivo;
+            document.getElementById('filtro-semana').value = obtenerSemanaISOStr(hoy);
+            document.getElementById('filtro-mes').value = fechaDiaActivo.slice(0, 7);
             
             let textoF = hoy.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
             document.getElementById('dia-actual-header').textContent = textoF.replace(',', '').replace(' de 20', ' del 20').toUpperCase();
+        }
+
+        function cambiarTipoFiltroFecha() {
+            const tipo = document.getElementById('tipo-filtro-fecha').value;
+            document.getElementById('box-input-dia').style.display = tipo === 'dia' ? 'block' : 'none';
+            document.getElementById('box-input-semana').style.display = tipo === 'semana' ? 'block' : 'none';
+            document.getElementById('box-input-mes').style.display = tipo === 'mes' ? 'block' : 'none';
+            renderizarVistas();
+        }
+
+        function sincronizarSelectoresDesdeDia() {
+            const diaVal = document.getElementById('filtro-dia').value;
+            if (diaVal) {
+                const d = parseFechaLocal(diaVal + 'T00:00:00');
+                document.getElementById('filtro-semana').value = obtenerSemanaISOStr(d);
+                document.getElementById('filtro-mes').value = diaVal.slice(0, 7);
+            }
+            renderizarVistas();
+        }
+
+        function coincideFiltroFecha(fechaObj) {
+            const tipo = document.getElementById('tipo-filtro-fecha').value;
+            if (tipo === 'todos') return true;
+
+            if (tipo === 'dia') {
+                const diaFiltro = document.getElementById('filtro-dia').value;
+                if (!diaFiltro) return true;
+                const dStr = `${fechaObj.getFullYear()}-${String(fechaObj.getMonth() + 1).padStart(2, '0')}-${String(fechaObj.getDate()).padStart(2, '0')}`;
+                return dStr === diaFiltro;
+            }
+
+            if (tipo === 'semana') {
+                const semanaFiltro = document.getElementById('filtro-semana').value;
+                const rango = obtenerRangoSemanaISO(semanaFiltro);
+                if (!rango) return true;
+                return fechaObj >= rango.inicio && fechaObj <= rango.fin;
+            }
+
+            if (tipo === 'mes') {
+                const mesFiltro = document.getElementById('filtro-mes').value;
+                if (!mesFiltro) return true;
+                const mStr = `${fechaObj.getFullYear()}-${String(fechaObj.getMonth() + 1).padStart(2, '0')}`;
+                return mStr === mesFiltro;
+            }
+
+            return true;
         }
 
         // ==================== MARCADOR INTERACTIVO DE COLOR / EMOJI (INDIVIDUAL O CONJUNTO) ====================
@@ -813,7 +942,6 @@
             const obj = clientes.find(c => c.id === idCliente);
             if (!obj || obj.marcador_color === nuevoColor) return;
 
-            // Si nació junto a otras formaciones (mismo grupo_id), actualiza todo el conjunto
             const afectados = obj.grupo_id
                 ? clientes.filter(c => c.grupo_id === obj.grupo_id)
                 : [obj];
@@ -955,7 +1083,7 @@
             if (sub) {
                 sub.textContent = sw && sw.checked
                     ? 'Incluyendo historial finalizado'
-                    : 'Solo en proceso y programadas';
+                    : 'Activas, programadas y canceladas';
             }
             cargarDatos();
         }
@@ -1048,39 +1176,44 @@
             document.querySelectorAll('.menu-item').forEach(b => b.classList.remove('active'));
             document.getElementById(`vista-${vistaId}`).classList.add('active');
             document.getElementById(`btn-${vistaId}`).classList.add('active');
+
+            const selectTipoFecha = document.getElementById('tipo-filtro-fecha');
             
             if (vistaId === 'general') {
                 document.getElementById('subtitulo-vista').textContent = 'CRONOGRAMA GENERAL DE ACTIVIDADES';
-                document.getElementById('contenedor-filtro-dia').style.display = 'none';
+                document.getElementById('contenedor-filtro-periodo').style.display = 'block';
                 document.getElementById('contenedor-filtro-facilitador').style.display = 'block';
                 document.getElementById('contenedor-filtro-cliente').style.display = 'block';
                 document.getElementById('contenedor-filtro-responsable').style.display = 'none';
                 document.getElementById('contenedor-buscador-index').style.display = 'block';
+                selectTipoFecha.value = 'todos';
             } else if (vistaId === 'tareas') {
                 document.getElementById('subtitulo-vista').textContent = 'DELEGACIÓN DE FUNCIONES';
-                document.getElementById('contenedor-filtro-dia').style.display = 'block';
+                document.getElementById('contenedor-filtro-periodo').style.display = 'block';
                 document.getElementById('contenedor-filtro-facilitador').style.display = 'none';
                 document.getElementById('contenedor-filtro-cliente').style.display = 'none';
                 document.getElementById('contenedor-filtro-responsable').style.display = 'block';
                 document.getElementById('contenedor-buscador-index').style.display = 'block';
+                if (selectTipoFecha.value === 'todos') selectTipoFecha.value = 'dia';
             } else if (vistaId === 'almanaque') {
                 document.getElementById('subtitulo-vista').textContent = 'ALMANAQUE DE ACTIVIDADES';
-                document.getElementById('contenedor-filtro-dia').style.display = 'none';
+                document.getElementById('contenedor-filtro-periodo').style.display = 'none';
                 document.getElementById('contenedor-filtro-facilitador').style.display = 'none';
                 document.getElementById('contenedor-filtro-cliente').style.display = 'none';
                 document.getElementById('contenedor-filtro-responsable').style.display = 'none';
                 document.getElementById('contenedor-buscador-index').style.display = 'none';
             } else {
                 document.getElementById('subtitulo-vista').textContent = 'CRONOGRAMA DE ACTIVIDADES';
-                document.getElementById('contenedor-filtro-dia').style.display = 'block';
+                document.getElementById('contenedor-filtro-periodo').style.display = 'block';
                 document.getElementById('contenedor-filtro-facilitador').style.display = 'block';
                 document.getElementById('contenedor-filtro-cliente').style.display = 'block';
                 document.getElementById('contenedor-filtro-responsable').style.display = 'none';
                 document.getElementById('contenedor-buscador-index').style.display = 'block';
+                if (selectTipoFecha.value === 'todos') selectTipoFecha.value = 'dia';
             }
             
             document.getElementById('menu-desplegable').classList.remove('show');
-            renderizarVistas();
+            cambiarTipoFiltroFecha();
         }
 
         function obtenerEstatusClienteVisual(c, hoyReal, aplicarHoyFuerte = true) {
@@ -1095,17 +1228,56 @@
             return String(c.estatus || 'PROGRAMADO').toUpperCase();
         }
 
-        function renderizarVistas() {
+        function actualizarEncabezadoYAvisosPeriodo() {
+            const tipo = document.getElementById('tipo-filtro-fecha').value;
             const diaFiltro = document.getElementById('filtro-dia').value;
+            const semanaFiltro = document.getElementById('filtro-semana').value;
+            const mesFiltro = document.getElementById('filtro-mes').value;
+            const mostrarFinalizadas = document.getElementById('switch-finalizadas')?.checked === true;
+            const hoyStr = obtenerFechaHoyStr();
+
+            const infoSemana = document.getElementById('texto-rango-semana');
+            const avisoHistorial = document.getElementById('aviso-periodo-historial');
+            let incluyePasado = false;
+
+            if (tipo === 'dia') {
+                let fechaCabecera = parseFechaLocal((diaFiltro || hoyStr) + "T00:00:00");
+                let textoF = fechaCabecera.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+                document.getElementById('dia-actual-header').textContent = textoF.replace(',', '').replace(' de 20', ' del 20').toUpperCase();
+                incluyePasado = Boolean(diaFiltro && diaFiltro < hoyStr);
+            } else if (tipo === 'semana') {
+                const rango = obtenerRangoSemanaISO(semanaFiltro);
+                if (rango) {
+                    infoSemana.textContent = `Rango: ${rango.textoRango}`;
+                    document.getElementById('dia-actual-header').textContent = `SEMANA ${rango.semanaNum} (${rango.textoCorto})`;
+                    incluyePasado = rango.inicioStr < hoyStr;
+                } else {
+                    infoSemana.textContent = '';
+                }
+            } else if (tipo === 'mes') {
+                document.getElementById('dia-actual-header').textContent = formatearMesAnio(mesFiltro);
+                incluyePasado = Boolean(mesFiltro && mesFiltro <= hoyStr.slice(0, 7));
+            } else {
+                let fechaHoy = parseFechaLocal(hoyStr + "T00:00:00");
+                let textoF = fechaHoy.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+                document.getElementById('dia-actual-header').textContent = textoF.replace(',', '').replace(' de 20', ' del 20').toUpperCase();
+            }
+
+            if (avisoHistorial) {
+                avisoHistorial.style.display = (!mostrarFinalizadas && incluyePasado && vistaActual !== 'tareas' && vistaActual !== 'almanaque')
+                    ? 'block'
+                    : 'none';
+            }
+
+            return { tipo, incluyePasado, mostrarFinalizadas };
+        }
+
+        function renderizarVistas() {
+            const { tipo: tipoPeriodo, incluyePasado, mostrarFinalizadas } = actualizarEncabezadoYAvisosPeriodo();
             const filtroFac = document.getElementById('filtro-facilitador').value;
             const filtroResp = document.getElementById('filtro-responsable').value;
             const filtroCli = document.getElementById('filtro-cliente').value;
             const terminoBusqueda = document.getElementById('buscador-index').value.toLowerCase();
-            const mostrarFinalizadas = document.getElementById('switch-finalizadas')?.checked === true;
-            
-            let fechaCabecera = parseFechaLocal(diaFiltro + "T00:00:00");
-            let textoF = fechaCabecera.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-            document.getElementById('dia-actual-header').textContent = textoF.replace(',', '').replace(' de 20', ' del 20').toUpperCase();
 
             let hoyReal = new Date();
             hoyReal.setHours(0,0,0,0);
@@ -1170,13 +1342,11 @@
                 }).join('');
             };
 
-            // VISTA 1: CRONOGRAMA POR DÍA
+            // VISTA 1: CRONOGRAMA DE ACTIVIDADES (SOPORTA DÍA, SEMANA, MES O TODO)
             const contC = document.getElementById('lista-clientes');
             const filtC = clientes.filter(c => {
                 let d = parseFechaLocal(c.fecha_atencion);
-                let cDateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-                
-                let pasaDia = cDateStr === diaFiltro;
+                let pasaPeriodo = coincideFiltroFecha(d);
                 let pasaFac = filtroFac === 'TODOS' || c.facilitador === filtroFac;
                 let pasaCli = filtroCli === 'TODOS' || c.nombre_cliente === filtroCli;
                 let pasaBus = !terminoBusqueda || 
@@ -1185,20 +1355,22 @@
                               c.lugar_atencion.toLowerCase().includes(terminoBusqueda) || 
                               c.facilitador.toLowerCase().includes(terminoBusqueda);
                               
-                return pasaDia && pasaFac && pasaCli && pasaBus;
+                return pasaPeriodo && pasaFac && pasaCli && pasaBus;
             });
             if (filtC.length === 0) {
-                const avisoSwitch = (!mostrarFinalizadas && diaFiltro < obtenerFechaHoyStr())
+                const avisoSwitch = (!mostrarFinalizadas && incluyePasado)
                     ? ' (Enciende "Mostrar finalizadas" en el menú para consultar fechas anteriores).'
                     : '.';
-                contC.innerHTML = `<div style="text-align:center; padding:30px; color:var(--texto-secundario); font-size:1.1rem;">No hay formaciones que coincidan con la búsqueda${avisoSwitch}</div>`;
+                contC.innerHTML = `<div style="text-align:center; padding:30px; color:var(--texto-secundario); font-size:1.1rem;">No hay formaciones que coincidan con el periodo o búsqueda${avisoSwitch}</div>`;
             } else {
                 contC.innerHTML = mapearClientes(filtC, true, 'dia');
             }
 
-            // VISTA 2: CRONOGRAMA GENERAL
+            // VISTA 2: CRONOGRAMA GENERAL (POR DEFECTO TODAS LAS FECHAS, PERO TAMBIÉN FILTRABLE POR DÍA/SEMANA/MES)
             const contG = document.getElementById('lista-general');
             let filtG = clientes.filter(c => {
+                let d = parseFechaLocal(c.fecha_atencion);
+                let pasaPeriodo = coincideFiltroFecha(d);
                 let pasaFac = filtroFac === 'TODOS' || c.facilitador === filtroFac;
                 let pasaCli = filtroCli === 'TODOS' || c.nombre_cliente === filtroCli;
                 let pasaBus = !terminoBusqueda || 
@@ -1207,12 +1379,19 @@
                               c.lugar_atencion.toLowerCase().includes(terminoBusqueda) || 
                               c.facilitador.toLowerCase().includes(terminoBusqueda);
                               
-                return pasaFac && pasaCli && pasaBus;
+                return pasaPeriodo && pasaFac && pasaCli && pasaBus;
             });
             
             let listaOrdenadaGeneral = [];
             if (filtG.length === 0) {
-                contG.innerHTML = `<div style="text-align:center; padding:30px; color:var(--texto-secundario); font-size:1.1rem;">No hay formaciones que coincidan con la búsqueda.</div>`;
+                const avisoSwitch = (!mostrarFinalizadas && incluyePasado)
+                    ? ' (Enciende "Mostrar finalizadas" en el menú para consultar fechas anteriores).'
+                    : '.';
+                contG.innerHTML = `<div style="text-align:center; padding:30px; color:var(--texto-secundario); font-size:1.1rem;">No hay formaciones que coincidan con el periodo o búsqueda${avisoSwitch}</div>`;
+            } else if (tipoPeriodo !== 'todos') {
+                // Cuando se filtra por Día, Semana o Mes, mantener orden cronológico ascendente (ideal para leer y exportar Excel)
+                listaOrdenadaGeneral = [...filtG].sort((a, b) => parseFechaLocal(a.fecha_atencion) - parseFechaLocal(b.fecha_atencion));
+                contG.innerHTML = mapearClientes(listaOrdenadaGeneral, true, 'gen');
             } else {
                 let formacionesHoy = []; let formacionesFuturo = []; let formacionesPasado = [];
                 
@@ -1230,24 +1409,22 @@
                 contG.innerHTML = mapearClientes(listaOrdenadaGeneral, true, 'gen');
             }
 
-            // VISTA 4: DELEGACIÓN DE FUNCIONES
+            // VISTA 4: DELEGACIÓN DE FUNCIONES (SOPORTA DÍA, SEMANA, MES O TODO)
             const contT = document.getElementById('lista-tareas');
             const filtT = tareas.filter(t => {
                 let d = parseFechaLocal(t.fecha_limite);
-                let tDateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-                
-                let pasaDia = tDateStr === diaFiltro;
+                let pasaPeriodo = coincideFiltroFecha(d);
                 let pasaResp = filtroResp === 'TODOS' || t.responsable === filtroResp;
                 let pasaBus = !terminoBusqueda || 
                               t.descripcion.toLowerCase().includes(terminoBusqueda) || 
                               t.responsable.toLowerCase().includes(terminoBusqueda) || 
                               (t.nombre_cliente && t.nombre_cliente.toLowerCase().includes(terminoBusqueda));
                               
-                return pasaDia && pasaResp && pasaBus;
+                return pasaPeriodo && pasaResp && pasaBus;
             });
 
             if (filtT.length === 0) {
-                contT.innerHTML = `<div style="text-align:center; padding:30px; color:var(--texto-secundario); font-size:1.1rem;">No hay funciones delegadas que coincidan.</div>`;
+                contT.innerHTML = `<div style="text-align:center; padding:30px; color:var(--texto-secundario); font-size:1.1rem;">No hay funciones delegadas que coincidan con el periodo o búsqueda.</div>`;
             } else {
                 contT.innerHTML = '';
                 filtT.forEach(t => {
@@ -1261,11 +1438,14 @@
                     }
                     
                     let textoUrgencia = t.urgencia.replace('_', ' ').toUpperCase();
+                    let fechaHoraTarea = tipoPeriodo === 'dia'
+                        ? d.toLocaleString('en-US', { hour12:true, hour:'2-digit', minute:'2-digit' })
+                        : `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')} ${d.toLocaleString('en-US', { hour12:true, hour:'2-digit', minute:'2-digit' })}`;
                     
-                    contT.innerHTML += `<div class="fila-item grid-tareas ${t.completada ? '' : ''}" style="${t.completada ? 'background-color: rgba(46, 139, 87, 0.2);' : ''}" onclick="abrirModal(${t.id})">
+                    contT.innerHTML += `<div class="fila-item grid-tareas" style="${t.completada ? 'background-color: rgba(46, 139, 87, 0.2);' : ''}" onclick="abrirModal(${t.id})">
                         ${infoResp}
                         <div style="line-height:1.5; padding-right:20px; font-size:1.05rem;">${t.descripcion}</div>
-                        <div style="font-family:monospace; font-size:1.1rem;">${d.toLocaleString('en-US', { hour12:true, hour:'2-digit', minute:'2-digit' })}</div>
+                        <div style="font-family:monospace; font-size:1.05rem;">${fechaHoraTarea}</div>
                         <div>${t.completada ? '--' : 'Pendiente'}</div>
                         <div style="text-align:center;"><span class="badge ${t.completada ? 'estatus-completado' : 'estatus-'+t.urgencia}">${t.completada ? 'COMPLETADA' : textoUrgencia}</span></div>
                     </div>`;
@@ -1283,6 +1463,11 @@
                 datosVisiblesActuales = [...clientes].sort((a, b) => parseFechaLocal(a.fecha_atencion) - parseFechaLocal(b.fecha_atencion));
             }
 
+            const txtExcel = document.getElementById('texto-btn-excel');
+            if (txtExcel) {
+                txtExcel.textContent = `Exportar Excel (${datosVisiblesActuales.length})`;
+            }
+
             renderizarAlmanaque();
         }
 
@@ -1296,6 +1481,11 @@
                 .substring(0, 35);
         }
 
+        function capitalizar(texto) {
+            if (!texto) return '';
+            return texto.charAt(0).toUpperCase() + texto.slice(1);
+        }
+
         function exportarVistaExcel() {
             if (typeof XLSX === 'undefined') {
                 alert('La librería de Excel aún está cargando. Intenta de nuevo en unos segundos.');
@@ -1307,7 +1497,10 @@
                 return;
             }
 
+            const tipoPeriodo = document.getElementById('tipo-filtro-fecha').value;
             const diaFiltro = document.getElementById('filtro-dia').value;
+            const semanaFiltro = document.getElementById('filtro-semana').value;
+            const mesFiltro = document.getElementById('filtro-mes').value;
             const filtroFac = document.getElementById('filtro-facilitador').value;
             const filtroResp = document.getElementById('filtro-responsable').value;
             const filtroCli = document.getElementById('filtro-cliente').value;
@@ -1320,19 +1513,34 @@
             let nombreHoja = 'Reporte';
             let partesNombre = ['COFTAH'];
 
+            const agregarEtiquetaPeriodoArchivo = () => {
+                if (vistaActual === 'almanaque') return;
+                if (tipoPeriodo === 'dia' && diaFiltro) {
+                    partesNombre.push(diaFiltro);
+                } else if (tipoPeriodo === 'semana' && semanaFiltro) {
+                    const rango = obtenerRangoSemanaISO(semanaFiltro);
+                    partesNombre.push(`Semana_${semanaFiltro}`);
+                    if (rango) partesNombre.push(`${rango.inicioStr}_al_${rango.finStr}`);
+                } else if (tipoPeriodo === 'mes' && mesFiltro) {
+                    partesNombre.push(`Mes_${mesFiltro}`);
+                }
+            };
+
             if (vistaActual === 'tareas') {
                 nombreHoja = 'Delegacion_Funciones';
                 partesNombre.push('Delegacion_Funciones');
-                if (diaFiltro) partesNombre.push(diaFiltro);
+                agregarEtiquetaPeriodoArchivo();
                 if (filtroResp !== 'TODOS') partesNombre.push(limpiarTextoArchivo(filtroResp));
 
                 filasExcel = datosVisiblesActuales.map(t => {
                     const d = parseFechaLocal(t.fecha_limite);
+                    const diaSemana = capitalizar(d.toLocaleDateString('es-ES', { weekday: 'long' }));
                     const fechaStr = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
                     const horaStr = d.toLocaleString('en-US', { hour12: true, hour: '2-digit', minute: '2-digit' });
                     const estatusStr = t.completada ? 'COMPLETADA' : String(t.urgencia || 'PENDIENTE').replace('_', ' ').toUpperCase();
 
                     return {
+                        'Día': diaSemana,
                         'Fecha Límite': fechaStr,
                         'Hora Límite': horaStr,
                         'Responsable': t.responsable || '',
@@ -1342,6 +1550,17 @@
                         'Estatus': estatusStr
                     };
                 });
+
+                filasExcel.push({
+                    'Día': 'TOTAL',
+                    'Fecha Límite': `${datosVisiblesActuales.length} funciones`,
+                    'Hora Límite': '',
+                    'Responsable': '',
+                    'Tipo': '',
+                    'Cliente / Formación': '',
+                    'Tarea Asignada': '',
+                    'Estatus': ''
+                });
             } else {
                 const tituloVista = vistaActual === 'general'
                     ? 'Cronograma_General'
@@ -1349,32 +1568,53 @@
 
                 nombreHoja = tituloVista;
                 partesNombre.push(tituloVista);
+                agregarEtiquetaPeriodoArchivo();
 
-                if (vistaActual === 'clientes' && diaFiltro) partesNombre.push(diaFiltro);
                 if (vistaActual !== 'almanaque') {
                     if (filtroCli !== 'TODOS') partesNombre.push(limpiarTextoArchivo(filtroCli));
                     if (filtroFac !== 'TODOS') partesNombre.push(limpiarTextoArchivo(filtroFac));
                 }
 
+                let totalParticipantes = 0;
+
                 filasExcel = datosVisiblesActuales.map(c => {
                     const d = parseFechaLocal(c.fecha_atencion);
+                    const diaSemana = capitalizar(d.toLocaleDateString('es-ES', { weekday: 'long' }));
                     const fechaStr = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
                     const horaStr = d.toLocaleString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
                     const estatusStr = obtenerEstatusClienteVisual(c, hoyReal, true);
+                    const partNum = Number(c.participantes) || 0;
+                    totalParticipantes += partNum;
 
                     return {
+                        'Día': diaSemana,
                         'Fecha': fechaStr,
                         'Hora': horaStr,
                         'Cliente': c.nombre_cliente || '',
                         'Lugar': c.lugar_atencion || '',
                         'Ciudad': c.ciudad || '',
-                        'Participantes': Number(c.participantes) || 0,
+                        'Participantes': partNum,
                         'Acción de Formación': c.accion_formacion || '',
                         'Duración': c.duracion_curso || '-',
                         'Facilitador': c.facilitador || '',
                         'Estatus': estatusStr,
                         'Marcador': String(c.marcador_color || 'amarillo').toUpperCase()
                     };
+                });
+
+                filasExcel.push({
+                    'Día': 'TOTAL',
+                    'Fecha': `${datosVisiblesActuales.length} formaciones`,
+                    'Hora': '',
+                    'Cliente': '',
+                    'Lugar': '',
+                    'Ciudad': '',
+                    'Participantes': totalParticipantes,
+                    'Acción de Formación': '',
+                    'Duración': '',
+                    'Facilitador': '',
+                    'Estatus': '',
+                    'Marcador': ''
                 });
             }
 
@@ -1444,7 +1684,11 @@
         }
 
         window.saltarADia = function(fechaStr) {
+            document.getElementById('tipo-filtro-fecha').value = 'dia';
             document.getElementById('filtro-dia').value = fechaStr;
+            const d = parseFechaLocal(fechaStr + 'T00:00:00');
+            document.getElementById('filtro-semana').value = obtenerSemanaISOStr(d);
+            document.getElementById('filtro-mes').value = fechaStr.slice(0, 7);
             cambiarVista('clientes');
         };
 
